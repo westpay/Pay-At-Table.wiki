@@ -17,7 +17,7 @@ The key points of the protocol are:
 ## Message header
 Every message that is sent has a four-byte header to indicate the length of the following data.  This header is encoded MSB first, so a XML message that is 700 bytes long, which is 0x2BC, would have a header encoded as:
 
-```
+```bit
 0x00 0x00 0x02 0xBC
 ```
 
@@ -27,7 +27,7 @@ The server should allow a zero-length message, i.e. a packet that is only four z
 ## Message structure
 Every message between the terminal and server has the same XML structure in the outer layers.  Each message is encapsulated in a “rtmp” element, and then within either a “request” or “response” element, such as this example:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="19" serialNumber="1043000833" type="OpenTable" terminalId="80000091" tableId="2" waiterId="1" />
@@ -109,7 +109,7 @@ The waiter name will persist until a new waiter ID is required.  The terminal wi
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="1" serialNumber="1553D2112" type="Login" terminalId="80000984" waiterId="1" departmentId="" modeId="" />
@@ -117,7 +117,7 @@ The waiter name will persist until a new waiter ID is required.  The terminal wi
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="1" serialNumber="1553D2112" type="Login" responseCode="0" errorString="">
@@ -143,7 +143,7 @@ Each department element contains a **modes** element, which contains one or more
 #### Using departments and fetch modes
 Each department element provides information on a department / section / centre.  These could be physically separate areas within a restaurant, or they may be functionally different.  The purpose of these departments is to allow the server to filter the list of tables that are offered to the terminal in a FetchTables response.
 When the waiter selects a department and a fetch mode, the IDs are sent to the server in a FetchTables request, in the departmentId and modeId attributes respectively.  For example, here the waiter has selected the ‘Restaurant’ department and the ‘Tables’ fetch mode:
-```
+```xml
 <request protocol="2.0" sequenceNumber="9" serialNumber="1043000833" type="FetchTables" terminalId="80000091" tableId="1" waiterId="1" departmentId="d1" modeId="table" />
 ```
 
@@ -156,7 +156,7 @@ Note that the department list will sometimes be fetched before a **waiter ID** h
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="2" serialNumber="1553D2112" type="FetchDepartments" terminalId="80000984" waiterId="1" />
@@ -164,7 +164,7 @@ Note that the department list will sometimes be fetched before a **waiter ID** h
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="2" serialNumber="1553D2112" type="FetchDepartments" responseCode="0">
@@ -215,7 +215,7 @@ The FetchTables response should contain a list of table elements. If the FetchTa
 #### Example
 
 **Request:**
-```
+```xml
 <rtmp>
   <request protocol="2.0" sequenceNumber="41" serialNumber="1043000833" type="FetchTables" terminalId="80000091" waiterId="1" departmentId="d1" modeId="table" />
 </rtmp>
@@ -223,7 +223,7 @@ The FetchTables response should contain a list of table elements. If the FetchTa
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="41" serialNumber="1043000833" type="FetchTables" responseCode="0">
@@ -291,14 +291,14 @@ The table element can also contain an order element, which contains zero or more
 #### Example
 
 **Request:**
-```
+```xml
 <rtmp>
   <request protocol="2.0" sequenceNumber="56" serialNumber="1043000833" type="OpenTable" terminalId="80000091" tableId="6" waiterId="1" departmentId="d1" modeId="table" />
 </rtmp>
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="56" serialNumber="1043000833" type="OpenTable" responseCode="0">
@@ -338,7 +338,7 @@ The response, if successful, should contain an updated table element for the sel
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="8" serialNumber="1553D2112" type="UpdateTable" terminalId="80000984" tableId="1" waiterId="1" amount="60850" extra="3042" paymentType="CARD" referenceNumber="800009841464" financialInstitution="ELV">
@@ -404,7 +404,7 @@ The response, if successful, should contain an updated table element for the sel
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="8" serialNumber="1553D2112" type="UpdateTable" responseCode="0">
@@ -445,7 +445,7 @@ Each vat element has two attributes:
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="9" serialNumber="1553D2112" type="TableReceipt" terminalId="80000984" tableId="1" waiterId="1" departmentId="d1" />
@@ -483,7 +483,7 @@ Note that the server could ignore CloseTable requests, since it already knows wh
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="10" serialNumber="1553D2112" type="CloseTable" terminalId="80000984" tableId="1" />
@@ -492,7 +492,7 @@ Note that the server could ignore CloseTable requests, since it already knows wh
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="10" serialNumber="1553D2112" type="CloseTable" responseCode="0">
@@ -522,7 +522,7 @@ If no locking mechanism is needed then the server can simply return a success re
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="12" serialNumber="1043000833" type="ReleaseTable" terminalId="80000091" tableId="1" waiterId="1" />
@@ -558,7 +558,7 @@ The ProFormaReceipt response element support one additional attribute:
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="5" serialNumber="1043000833" type="ProFormaReceipt" responseCode="0">
@@ -643,7 +643,7 @@ There will be three types of wrapper message, request, response and abort.
 
 Request message:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <patdirect protocol="1.0" type="request" id="msg1" terminalId="80000091">
 ...  transaction details go in here
@@ -652,7 +652,7 @@ Request message:
 
 Response message:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <patdirect protocol="1.0" type="response" id="msg1" terminalId="80000091" status="0" errorString="" >
 ...  transaction result and receipt details go in here
@@ -661,7 +661,7 @@ Response message:
 
 Abort message:
 
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <patdirect protocol="1.0" type="abort" id="msg1" terminalId="80000091" />
 ```
@@ -687,7 +687,7 @@ The way to do this is:
 
 
 Here is an example of creating a TransactionData instance:
-```
+```java
 var transaction = new TransactionData();
 transaction.Amounts = new TransactionAmounts(608.50, 0, 0, 0);
 transaction.Type = TransactionType.Purchase;
@@ -697,7 +697,7 @@ transaction.Options.DisabledFeatures.Add(TransactionFeatures.Tipping);
 ```
 
 When the instance of TransactionData is done, it can then be processed like this:
-```
+```java
 XmlDocument xd = new XmlDocument();
 XmlSerializer s = new XmlSerializer(typeof(TransactionData));
 using (MemoryStream ms = new MemoryStream())
@@ -713,7 +713,7 @@ XmlNode xmlTransaction = xd.ChildNodes[1];
 ```
 
 The TransactionData instance, in XML, is now in xmlTransaction.  The actual XML looks like this:
-```
+```xml
   <TransactionData xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
     <Type>Purchase</Type>
     <Amounts>
@@ -750,7 +750,7 @@ These classes, and the classes they use, are also in POSInterface.cs.
 
 The mechanism for deserialising is like this:
 
-```
+```java
 XmlDocument receivedXml = new XmlDocument();
 XmlNode txnResult = receivedXml.SelectSingleNode("TransactionReport");
 if (txnResult != null)
