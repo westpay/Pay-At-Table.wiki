@@ -17,7 +17,7 @@ The key points of the protocol are:
 ## Message header
 Every message that is sent has a four-byte header to indicate the length of the following data.  This header is encoded MSB first, so a XML message that is 700 bytes long, which is 0x2BC, would have a header encoded as:
 
-```bit
+```java
 0x00 0x00 0x02 0xBC
 ```
 
