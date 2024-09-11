@@ -530,7 +530,7 @@ If no locking mechanism is needed then the server can simply return a success re
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="12" serialNumber="1043000833" type="ReleaseTable" responseCode="0" />
@@ -550,7 +550,7 @@ The ProFormaReceipt response element support one additional attribute:
 #### Example
 
 **Request:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <request protocol="2.0" sequenceNumber="5" serialNumber="1043000833" type="ProFormaReceipt" terminalId="80000091" tableId="6" />
