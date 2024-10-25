@@ -341,61 +341,77 @@ The response, if successful, should contain an updated table element for the sel
 ```xml
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <rtmp>
-  <request protocol="2.0" sequenceNumber="8" serialNumber="1553D2112" type="UpdateTable" terminalId="80000984" tableId="1" waiterId="1" amount="60850" extra="3042" paymentType="CARD" referenceNumber="800009841464" financialInstitution="ELV">
+  <request protocol="2.0" sequenceNumber="16" serialNumber="1553D2112" type="UpdateTable" terminalId="80000471" tableId="9" waiterId="1" amount="16500" extra="0" paymentType="CARD" referenceNumber="800004712594" financialInstitution="QQQ">
     <receipt>
       <ReceiptData>
-        <AcquirerReference>778095</AcquirerReference>
+        <AcquirerReference>290007700</AcquirerReference>
         <AlternativePaymentMethod />
         <AuthorisedAmounts>
           <CashAdvanceChargeAmount>0</CashAdvanceChargeAmount>
           <CashbackAmount>0</CashbackAmount>
-          <GratuityAmount>3042</GratuityAmount>
+          <GratuityAmount>0</GratuityAmount>
           <SelectedCurrency>0</SelectedCurrency>
-          <TotalAmount>63892</TotalAmount>
+          <TotalAmount>16500</TotalAmount>
           <VatAmount>0</VatAmount>
         </AuthorisedAmounts>
-        <ApprovalCode>500307</ApprovalCode>
+        <ApprovalCode>020959</ApprovalCode>
         <Approved>true</Approved>
         <AuthorisationMethod>Online</AuthorisationMethod>
         <AuthorisationResponseCode>001</AuthorisationResponseCode>
         <AuthorisingEntity>CardIssuer</AuthorisingEntity>
-        <CardType>Mastercard</CardType>
+        <CardType>Visa Credit</CardType>
         <CardholderName>
         </CardholderName>
-        <ContactlessScheme>ContactlessOther</ContactlessScheme>
-        <CurrencyCode>NOK</CurrencyCode>
+        <ContactlessScheme>None</ContactlessScheme>
+        <CurrencyCode>SEK</CurrencyCode>
+        <DCC>
+          <CardScheme>V</CardScheme>
+          <CardholderDisclaimer>I have been offered a choice of currencies and have chosen to accept DCC and pay in USD at today's exchange rate. DCC provided by Elavon Merchant Services. Elavon Merchant Services receive Foreign Exchange Services from US Bank.</CardholderDisclaimer>
+          <ConvertedAmount>1720</ConvertedAmount>
+          <ConvertedExtra>0</ConvertedExtra>
+          <CurrencyCode>USD</CurrencyCode>
+          <ExchangeRate>0.104224</ExchangeRate>
+          <Exponent>2</Exponent>
+          <MarkupDescription>
+          </MarkupDescription>
+          <MarkupFormatted>3.50</MarkupFormatted>
+          <MerchantDisclaimer>I have been offered a choice of currencies and have chosen to accept DCC and pay in USD at today's exchange rate. DCC provided by Elavon Merchant Services. Elavon Merchant Services receive Foreign Exchange Services from US Bank.</MerchantDisclaimer>
+          <RateProvider>ELAVON</RateProvider>
+          <Source>ELAVON MERCHANT SERVICES</Source>
+          <TimeStamp>2024-10-03T11:19:36Z</TimeStamp>
+        </DCC>
         <DebitCredit>NoSelection</DebitCredit>
         <DenialText>NONE</DenialText>
         <EMV>
-          <AID>A0000000041010</AID>
+          <AID>A0000000031010</AID>
           <EmvAuthorisationResponseCode>001</EmvAuthorisationResponseCode>
-          <TSI>E800</TSI>
-          <TVR>0000808001</TVR>
+          <TSI>F800</TSI>
+          <TVR>0080008000</TVR>
         </EMV>
-        <ExpiryDate>2512</ExpiryDate>
-        <FinancialInstitution>ELV</FinancialInstitution>
+        <ExpiryDate>2412</ExpiryDate>
+        <FinancialInstitution>QQQ</FinancialInstitution>
         <MerchantInformation>
-          <Address>Kanalvägen 14</Address>
+          <Address>Upplands Väsby</Address>
           <BankAgentName>
           </BankAgentName>
           <CategoryCode>
           </CategoryCode>
-          <City>UpplandsVasby</City>
-          <Name>WestGuestAttended</Name>
-          <OrganisationNumber>081282-4082</OrganisationNumber>
+          <City>Storstaden</City>
+          <Name>Elavon SE</Name>
+          <OrganisationNumber>555555-5555</OrganisationNumber>
           <PhoneNumber>
           </PhoneNumber>
-          <ZipCode>194 61</ZipCode>
+          <ZipCode>123456</ZipCode>
         </MerchantInformation>
-        <ReferenceNumber>800009841464</ReferenceNumber>
-        <Timestamp>2024-03-01T14:30:10Z</Timestamp>
+        <ReferenceNumber>800004712594</ReferenceNumber>
+        <Timestamp>2024-10-03T11:19:23Z</Timestamp>
         <Transaction>
-          <CardEntryMethod>Contactless</CardEntryMethod>
+          <CardEntryMethod>ChipInserted</CardEntryMethod>
           <PanSequenceNumber>0</PanSequenceNumber>
-          <PaymentCardNumber>************4111</PaymentCardNumber>
+          <PaymentCardNumber>************0043</PaymentCardNumber>
           <TransactionType>Purchase</TransactionType>
         </Transaction>
-        <Verification>NoCVM</Verification>
+        <Verification>PINOffline</Verification>
         <IsReversal>false</IsReversal>
       </ReceiptData>
     </receipt>
@@ -453,7 +469,7 @@ Each vat element has two attributes:
 ```
 
 **Response:**
-```
+```xml
 <?xml version="1.0" encoding="utf-8"?>
 <rtmp>
   <response protocol="2.0" sequenceNumber="9" serialNumber="1553D2112" type="TableReceipt" responseCode="0" controlBox="1" footer="Receipt footer text&#xD;&#xA;End of receipt" header="WestPay restaurant&#xD;&#xA;Very long lines like this should wrap around by magic." receiptNumber="3">
@@ -617,7 +633,8 @@ Note that the direct payments will not be available if the Pay@Table module is c
 
 ### Receipts
 
-The Pay@Table module will not print receipts when it is handling a direct transaction from the server.  In common with other ECR-driven protocols, the receipt printing will be handled by the ECR that initiated the transaction.
+The Pay@Table module will not automatically print receipts when it is handling a direct transaction from the server, but printing can be enabled if required.  
+In common with other ECR-driven protocols, the receipt printing will be handled by the ECR that initiated the transaction.
 
 The ECR will get the data elements needed to produce a receipt, rather than a pre-formatted version.
 
@@ -674,17 +691,72 @@ The abort message is sent to the terminal to request that an ongoing transaction
 Note:  there is no guarantee that the transaction will be aborted – if the transaction was already complete when the abort message was sent then there is nothing to abort, and the transaction result will not be affected by the abort request.
 ```
 
-### Specifying a transaction
+### Perform a transaction
 
-The Pay@Table module has an interface that it uses when working with the payment application in the terminal.  For simplicity, the proposal here is to use the same classes that are used in that interface.
+To start a transaction below steps needs to be performed.
 
-The way to do this is:
+1.	Use the defined interface [Transaction request interface](#transaction-request-interface) for the transaction request.
 
-1.	Use the POSInterface.cs source file, which defines the classes used to drive transactions and handle receipts.
-2.	Create an instance of the TransactionData class, and populate it according to the requirements of the transaction.  Create instances of any contained classes that are needed.
+2.	Create an instance of the TransactionData class, and populate it according to the requirements of the transaction. Create instances of any contained classes that are needed.
+
 3.	Use the XmlSerializer class to create an XML serialised representation of the TransactionData class.
+
 4.	Provide that XML within the patdirect element.
 
+#### Transaction request interface
+ ```java
+enum class TransactionType(val value: String) {
+    Purchase("Purchase"),
+    Refund("Refund"),
+    Reversal("Reversal"),
+    Login("Login"),
+    CashAdvance("CashAdvance"),
+    ReversedAcquiring("ReversedAcquiring"),
+    None("None")
+}
+
+enum class TransactionFeatures(val value: Long) {
+    None(0),
+    Tipping(2),
+    DCC(4),
+    PinBypass(8),
+    Contactless(16),
+    VoiceReferral(32),
+    All(4294967295)
+}
+
+enum class Prompts {
+    AmountPlusExtra,  // Shows "Amount + Extra" on screen for tip entry
+    TotalAmount       // Shows "Total amount" on screen for tip entry
+}
+
+data class TransactionAmounts(
+    @get:JsonProperty("TotalAmount") var totalAmount: Long = 0,
+    @get:JsonProperty("CashbackAmount") var cashbackAmount: Long = 0,
+    @get:JsonProperty("VatAmount") var vatAmount: Long = 0,
+    @get:JsonProperty("CashAdvanceChargeAmount") var cashAdvanceChargeAmount: Long = 0,
+    @get:JsonProperty("GratuityAmount") var gratuityAmount: Long = 0,
+    @get:JsonProperty("SelectedCurrency") var selectedCurrency: Int = 0
+)
+
+data class TipCustomisation(
+    @get:JsonProperty("MaximumTip") var maximumTip: Long = 0,
+    @get:JsonProperty("TipPrompt") var tipPrompt: Prompts = Prompts.AmountPlusExtra,
+    @get:JsonProperty("AllowSkipOnOk") var allowSkipOnOk: Boolean = false
+)
+
+data class TransactionOptions(
+    @get:JsonProperty("DisabledFeatures") var disableFeatures: MutableList<TransactionFeatures>? = mutableListOf(TransactionFeatures.Contactless),
+    @get:JsonProperty("TippingRules") var tippingRules: TipCustomisation? = TipCustomisation()
+)
+
+data class TransactionData(
+    @get:JsonProperty("Type") var type: TransactionType = TransactionType.Purchase,
+    @get:JsonProperty("Amounts") var amounts: TransactionAmounts? = TransactionAmounts(),
+    @get:JsonProperty("RetrievalReference") var retrievalReference: String? = null,
+    @get:JsonProperty("Options") var options: TransactionOptions? = null
+)
+```
 
 Here is an example of creating a TransactionData instance:
 ```java
@@ -744,9 +816,84 @@ When this is received in the Pay@Table component, the component will attempt to 
 
 ### Handling a transaction result
 
-The response received from the terminal will normally contain two child elements under patdirect.  One is an instance of the TransactionReport class and the other is an instance of the ReceiptData class.  There will only be a ReceiptData if a card is accepted during the transaction.  If, for example, the transaction is cancelled or fails before a card is accepted then there will be no receipt data.
+The response received from the terminal will normally contain two child elements under patdirect. One is an instance of the TransactionReport class and the other is an instance of the ReceiptData class.  There will only be a ReceiptData if a card is accepted during the transaction.  If, for example, the transaction is cancelled or fails before a card is accepted then there will be no receipt data.
 
-These classes, and the classes they use, are also in POSInterface.cs.
+#### Transaction response interface
+```java
+data class TransactionInfo(
+    @get:JsonProperty("TransactionType") var transactionType: TransactionType = TransactionType.Purchase,
+    @get:JsonProperty("PaymentCardNumber") var paymentCardNumber: String = "",
+    @get:JsonProperty("CardEntryMethod") var cardEntryMethod: EntryMethod = EntryMethod.ChipInserted,
+    @get:JsonProperty("PanSequenceNumber") var panSequenceNumber: Byte = 0
+)
+
+data class EmvData(
+    @get:JsonProperty("AID") var aid: String = "",
+    @get:JsonProperty("TVR") var tvr: String = "",
+    @get:JsonProperty("TSI") var tsi: String = "",
+    @get:JsonProperty("EmvAuthorisationResponseCode") var emvAuthorisationResponseCode: String = ""
+)
+
+@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY)
+data class MerchantData(
+    @get:JsonProperty("Name") var name : String = "",
+    @get:JsonProperty("Address") var address : String = "",
+    @get:JsonProperty("City") var city : String = "",
+    @get:JsonProperty("ZipCode") var zipCode : String = "",
+    @get:JsonProperty("PhoneNumber") var phoneNumber : String = "",
+    @get:JsonProperty("OrganisationNumber") var organisationNumber : String = "",
+    @get:JsonProperty("CategoryCode") var categoryCode : String = "",
+    @get:JsonProperty("BankAgentName") var bankAgentName : String = "",
+)
+
+data class DccData(
+    @get:JsonProperty("CurrencyCode") var currencyCode: String = "",
+    @get:JsonProperty("ConvertedAmount") var convertedAmount: Long = 0,
+    @get:JsonProperty("ConvertedExtra") var convertedExtra: Long = 0,
+    @get:JsonProperty("Exponent") var exponent: Int = 0,
+    @get:JsonProperty("ExchangeRate") var exchangeRate: String = "",
+    @get:JsonProperty("RateProvider") var rateProvider: String = "",
+    @get:JsonProperty("Source") var source: String = "",
+    @get:JsonProperty("TimeStamp") var timeStamp: String = "",
+    @get:JsonProperty("MarkupFormatted") var markupFormatted: String = "",
+    @get:JsonProperty("MarkupDescription") var markupDescription: String = "",
+    @get:JsonProperty("CardScheme") var cardScheme: String = "",
+    @get:JsonProperty("MerchantDisclaimer") var merchantDisclaimer: String = "",
+    @get:JsonProperty("CardholderDisclaimer") var cardholderDisclaimer: String = "",
+)
+
+data class ReceiptData(
+    @get:JsonProperty("Transaction") var transactionInfo: TransactionInfo = TransactionInfo(),
+    @get:JsonProperty("Approved") var approved: Boolean = false,
+    @get:JsonProperty("ApprovalCode") var approvalCode: String = "",
+    @get:JsonProperty("AuthorisedAmounts") var amounts: TransactionAmounts = TransactionAmounts(),
+    @get:JsonProperty("Verification") var verification: VerificationMethod = VerificationMethod.NoCVM,
+    @get:JsonProperty("AuthorisationMethod") var authorisationMethod: AuthorisationMethod = AuthorisationMethod.None,
+    @get:JsonProperty("AuthorisingEntity") var authorisingEntity: AuthorisingEntity = AuthorisingEntity.ManualEntry,
+    @get:JsonProperty("AuthorisationResponseCode") var authorisationResponseCode: String = "",
+    @get:JsonProperty("ReferenceNumber") var referenceNumber: String = "",
+    @get:JsonProperty("FinancialInstitution") var financialInstitution: String = "",
+    @get:JsonProperty("DenialText") var denialText: String = "",
+    @get:JsonProperty("EMV") var emvData: EmvData? = null,
+    @get:JsonProperty("CardType") var cardType: String = "",
+    @get:JsonProperty("AlternativePaymentMethod") var alternativePaymentMethod: String? = null,
+    @get:JsonProperty("Timestamp") var timestamp: String = "",
+    @get:JsonProperty("CurrencyCode") var currencyCode: String = "",
+    @get:JsonProperty("MerchantInformation") var merchantData: MerchantData = MerchantData(),
+    @get:JsonProperty("AcquirerReference") var acquirerReference: String = "",
+    @get:JsonProperty("DebitCredit") var debitCredit: DebitCreditSelection = DebitCreditSelection.NoSelection,
+    @get:JsonProperty("IsReversal") var isReversal: Boolean = false,
+    @get:JsonProperty("CardholderName") var cardholderName: String = "",
+    @get:JsonProperty("ExpiryDate") var expiryDate: String = "",
+    @get:JsonProperty("DCC") var dccData: DccData? = null,
+    @get:JsonProperty("ContactlessScheme") var contactlessScheme: ContactlessCardSchemes = ContactlessCardSchemes.ContactlessOther,
+)
+
+data class TransactionReport(
+    @get:JsonProperty("Result") var result: TransactionResult = TransactionResult.Success,
+    @get:JsonProperty("DiagnosticText") var diagnosticText: String = ""
+)
+```
 
 The mechanism for deserialising is like this:
 
@@ -786,5 +933,5 @@ Some cards are configured so that they must ask for a VAT amount.  If this happe
 #### Fallback to magstripe
 There is functionality in the payment application where if a chip card is swiped in the magnetic stripe reader then the ECR can choose whether or not to accept the card.  The Pay@Table component will not allow this fallback.
 
-#### DCC on original purchase
-When a card that is eligible for DCC is used in a refund, the payment application must ask if DCC was used on the original purchase.  The Pay@Table component will decline this transaction, rather than require the cashier to provide input.  This should not be a problem since a refund transaction is likely to be very rare in a Pay@Table direct transaction situation.
+#### DCC refund
+DCC refund is not supported.
